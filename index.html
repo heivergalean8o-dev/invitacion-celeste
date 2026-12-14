@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#dff3f3">
   <meta name="description" content="Una invitación muy especial al primer cumpleaños de Celeste.">
   <title>El primer cumpleaños de Celeste</title>
+  <link rel="icon" type="image/svg+xml" href="assets/conejito-cumple.svg">
   <style>
     :root {
       color-scheme: light;
@@ -248,6 +249,11 @@
       gap: clamp(24px, 5vw, 56px);
     }
 
+    .photo-column {
+      animation: photo-float 5s ease-in-out infinite;
+      will-change: transform;
+    }
+
     .photo-wrap {
       position: relative;
       min-height: 440px;
@@ -256,9 +262,6 @@
       border-radius: 25px;
       background: var(--sky);
       box-shadow: 0 12px 30px #776a5421;
-      transform: rotate(-1.5deg);
-      animation: photo-float 5s ease-in-out infinite;
-      will-change: transform;
     }
 
     .photo-wrap::after {
@@ -280,19 +283,15 @@
     }
 
     .photo-caption {
-      position: absolute;
-      right: 14px;
-      bottom: 14px;
-      left: 14px;
+      margin-top: 14px;
       padding: 11px 15px;
       border: 1px solid #ffffff91;
       border-radius: 15px;
       color: #52645d;
-      background: #fffaf0dc;
+      background: #fffaf0;
       font-family: Georgia, "Times New Roman", serif;
       font-size: 1rem;
       text-align: center;
-      backdrop-filter: blur(8px);
     }
 
     .details { padding: 12px 8px 12px 0; }
@@ -561,11 +560,14 @@
       .scene { padding: 20px 14px; }
       .invitation { border-radius: 26px; }
       .card-inner { grid-template-columns: 1fr; gap: 27px; }
-      .photo-wrap {
+      .photo-column {
         width: min(100%, 390px);
+        margin: 0 auto;
+      }
+      .photo-wrap {
+        width: 100%;
         min-height: 0;
         height: min(62vh, 500px);
-        margin: 0 auto;
       }
       .photo-wrap img { min-height: 0; }
       .details { padding: 0 5px 8px; }
@@ -580,7 +582,7 @@
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
       }
-      .photo-wrap { will-change: auto; }
+      .photo-column { will-change: auto; }
     }
   </style>
 </head>
@@ -609,8 +611,10 @@
 
     <section class="invitation" id="invitation" aria-labelledby="invitation-title" hidden>
       <div class="card-inner">
-        <div class="photo-wrap">
-          <img src="assets/celeste.jpg" alt="Celeste, lista para celebrar su primer cumpleaños">
+        <div class="photo-column">
+          <div class="photo-wrap">
+            <img src="assets/celeste.jpg" alt="Celeste, lista para celebrar su primer cumpleaños">
+          </div>
           <div class="photo-caption">Un añito de amor y alegría ♡</div>
         </div>
 
@@ -625,7 +629,7 @@
               <span class="info-icon" aria-hidden="true">📅</span>
               <div>
                 <span class="info-label">Día y hora</span>
-                <span class="info-value">20 de diciembre de 2026 · 3:00 p. m.</span>
+                <span class="info-value">20 de diciembre de 2026 · 2:00 p. m.</span>
               </div>
             </div>
             <div class="info-row location-row">
