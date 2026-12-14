@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dff3f3">
+  <meta name="description" content="Una invitación muy especial al primer cumpleaños de Celeste.">
+  <title>El primer cumpleaños de Celeste</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --sky: #dff3f3;
+      --sky-deep: #a9d8db;
+      --cream: #fffaf0;
+      --sand: #ead9bd;
+      --ink: #4b514c;
+      --muted: #78817b;
+      --coral: #e89b83;
+      --white: #fffefa;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 15%, #fff8e9 0, transparent 28%),
+        radial-gradient(ellipse at 86% 82%, #f8e6d3 0, transparent 24%),
+        linear-gradient(145deg, var(--sky), #edf7f3 55%, #f8eddd);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    }
+
+    button, a { font: inherit; }
+
+    .scene {
+      position: relative;
+      display: grid;
+      min-height: 100svh;
+      place-items: center;
+      padding: 32px 18px;
+      isolation: isolate;
+    }
+
+    .glow {
+      position: fixed;
+      z-index: -1;
+      width: 240px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #fff9e8;
+      filter: blur(2px);
+      opacity: .43;
+      animation: drift 9s ease-in-out infinite alternate;
+    }
+
+    .glow-one { top: 8%; left: -90px; }
+    .glow-two {
+      right: -100px;
+      bottom: 4%;
+      width: 300px;
+      background: #c7e9e7;
+      animation-delay: -4s;
+    }
+
+    .sparkle {
+      position: fixed;
+      z-index: -1;
+      color: #d3ae79;
+      font-size: clamp(18px, 3vw, 29px);
+      animation: twinkle 3s ease-in-out infinite;
+    }
+
+    .sparkle-one { top: 17%; right: 15%; }
+    .sparkle-two { bottom: 19%; left: 12%; animation-delay: 1.2s; }
+    .sparkle-three { top: 68%; right: 10%; animation-delay: .6s; }
+
+    .cloud {
+      position: fixed;
+      z-index: -1;
+      width: 108px;
+      height: 34px;
+      border-radius: 999px;
+      background: #ffffffa6;
+      filter: drop-shadow(0 5px 8px #8daea51a);
+      animation: cloud-drift 23s linear infinite;
+      pointer-events: none;
+    }
+
+    .cloud::before, .cloud::after {
+      position: absolute;
+      bottom: 10px;
+      border-radius: 50%;
+      background: inherit;
+      content: "";
+    }
+
+    .cloud::before { left: 18px; width: 42px; height: 42px; }
+    .cloud::after { right: 18px; width: 32px; height: 32px; }
+    .cloud-one { top: 12%; left: -130px; }
+    .cloud-two {
+      top: 76%;
+      left: -150px;
+      transform: scale(.72);
+      animation-delay: -12s;
+      animation-duration: 29s;
+    }
+
+    .floating-toy {
+      position: fixed;
+      z-index: -1;
+      color: #b89a79;
+      font-size: clamp(22px, 4vw, 35px);
+      opacity: .48;
+      pointer-events: none;
+      animation: toy-float 6s ease-in-out infinite;
+    }
+
+    .toy-one { top: 28%; left: 7%; }
+    .toy-two { top: 43%; right: 7%; animation-delay: -2s; }
+    .toy-three { bottom: 12%; left: 27%; animation-delay: -4s; }
+
+    .twinkle-button {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .twinkle-button::before, .twinkle-button::after {
+      position: absolute;
+      color: #fff8d9;
+      content: "✦";
+      opacity: 0;
+      pointer-events: none;
+      animation: button-twinkle 2.4s ease-in-out infinite;
+    }
+
+    .twinkle-button::before { top: 6px; left: 18px; font-size: 13px; }
+    .twinkle-button::after { right: 18px; bottom: 5px; font-size: 10px; animation-delay: 1.1s; }
+
+    .welcome {
+      width: min(100%, 520px);
+      padding: clamp(34px, 7vw, 62px) 28px;
+      border: 1px solid #ffffffb8;
+      border-radius: 34px;
+      background: #fffaf0d9;
+      box-shadow: 0 24px 70px #647a7020, inset 0 1px 0 #fff;
+      text-align: center;
+      animation: float-in .8s cubic-bezier(.2,.8,.2,1) both;
+      backdrop-filter: blur(9px);
+    }
+
+    .welcome-badge {
+      display: grid;
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 22px;
+      place-items: center;
+      border: 1px solid #d5eae5;
+      border-radius: 50%;
+      background: #e6f4f0;
+      font-size: 39px;
+      box-shadow: 0 8px 20px #78988b18;
+      animation: bob 3.5s ease-in-out infinite;
+    }
+
+    .eyebrow {
+      margin: 0 0 9px;
+      color: #80988c;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, p { margin-top: 0; }
+
+    .welcome h1 {
+      margin-bottom: 12px;
+      color: #52685f;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.4rem, 9vw, 4rem);
+      font-weight: 500;
+      line-height: 1;
+      background: linear-gradient(100deg, #61796e 15%, #bd9271 45%, #688e83 75%);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: title-sway 4.5s ease-in-out infinite;
+    }
+
+    .welcome-copy {
+      margin: 0 auto 26px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .open-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 27px;
+      border: 0;
+      border-radius: 999px;
+      color: #fffefa;
+      background: #7daea6;
+      box-shadow: 0 9px 22px #719f9638;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .open-button:hover {
+      transform: translateY(-3px);
+      background: #6f9f97;
+      box-shadow: 0 13px 26px #719f9647;
+    }
+
+    .open-button:active { transform: scale(.97); }
+    .open-button:hover::before, .open-button:hover::after { opacity: 1; }
+
+    .open-button:focus-visible, .map-link:focus-visible, .rsvp-button:focus-visible {
+      outline: 3px solid #e89b83;
+      outline-offset: 4px;
+    }
+
+    .invitation {
+      width: min(100%, 920px);
+      padding: clamp(14px, 3vw, 28px);
+      border: 1px solid #ffffffc7;
+      border-radius: 34px;
+      background: #fffaf0e8;
+      box-shadow: 0 28px 80px #647a7024, inset 0 1px 0 #fff;
+      animation: float-in .75s cubic-bezier(.2,.8,.2,1) both;
+      backdrop-filter: blur(10px);
+    }
+
+    .invitation[hidden], .welcome[hidden] { display: none; }
+
+    .card-inner {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: clamp(24px, 5vw, 56px);
+    }
+
+    .photo-wrap {
+      position: relative;
+      min-height: 440px;
+      overflow: hidden;
+      border: 8px solid var(--white);
+      border-radius: 25px;
+      background: var(--sky);
+      box-shadow: 0 12px 30px #776a5421;
+      transform: rotate(-1.5deg);
+      animation: photo-float 5s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .photo-wrap::after {
+      position: absolute;
+      inset: 0;
+      border: 1px solid #ffffff75;
+      border-radius: inherit;
+      content: "";
+      pointer-events: none;
+    }
+
+    .photo-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 440px;
+      object-fit: cover;
+      object-position: center 39%;
+    }
+
+    .photo-caption {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      left: 14px;
+      padding: 11px 15px;
+      border: 1px solid #ffffff91;
+      border-radius: 15px;
+      color: #52645d;
+      background: #fffaf0dc;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1rem;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .details { padding: 12px 8px 12px 0; }
+
+    .details .eyebrow { color: #bd8f66; }
+
+    .details h2 {
+      margin-bottom: 15px;
+      color: #536d64;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 5vw, 3.65rem);
+      font-weight: 500;
+      line-height: 1.08;
+      background: linear-gradient(100deg, #536d64, #bd8f70, #688e83, #536d64);
+      background-size: 220% auto;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: lettering-flow 6s ease-in-out infinite;
+    }
+
+    .subtitle {
+      margin: -5px 0 15px;
+      color: #bc9072;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.3rem, 4vw, 1.7rem);
+      font-style: italic;
+      animation: title-sway 4s ease-in-out infinite;
+    }
+
+    .message {
+      margin-bottom: 24px;
+      color: #717a73;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .message strong { color: #687f74; }
+
+    .info-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid #eee5d7;
+      border-radius: 17px;
+      background: #fffdf8b8;
+    }
+
+    .info-icon {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border-radius: 13px;
+      background: #e7f2ef;
+      font-size: 19px;
+    }
+
+    .info-row:nth-child(2) .info-icon { background: #fbebdf; }
+    .info-row:nth-child(3) .info-icon { background: #f3edda; }
+
+    .location-row {
+      position: relative;
+      overflow: hidden;
+      border-color: #e9d8c5;
+      background: linear-gradient(110deg, #fffdf8, #fff5eb);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+
+    .location-row:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px #a9846220;
+    }
+
+    .location-row .info-icon {
+      color: #b97667;
+      background: #fbe8dd;
+      animation: bob 3.5s ease-in-out infinite;
+    }
+
+    .info-label {
+      display: block;
+      margin-bottom: 3px;
+      color: #98a098;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .info-value {
+      color: #59665f;
+      font-size: .98rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .map-link {
+      display: inline-block;
+      border-radius: 4px;
+      color: #638f84;
+      font-size: 1.04rem;
+      text-decoration: none;
+      text-decoration-color: #b4d2c9;
+      text-underline-offset: 4px;
+      transition: color .2s ease, text-decoration-color .2s ease;
+    }
+
+    .map-link:hover, .map-link:focus-visible {
+      color: #426d63;
+      text-decoration: underline;
+    }
+
+    .rsvp {
+      margin-top: 16px;
+      padding: 17px;
+      border: 1px solid #e5ddd0;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #eff7f3, #fff8ec);
+      text-align: center;
+    }
+
+    .rsvp-title {
+      margin: 0 0 5px;
+      color: #637d71;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.3rem;
+    }
+
+    .rsvp-friends {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin: 0 auto 5px;
+      font-size: 25px;
+    }
+
+    .rsvp-friends span {
+      display: inline-block;
+      animation: toy-float 2.8s ease-in-out infinite;
+    }
+
+    .rsvp-friends span:last-child { animation-delay: -1.4s; }
+
+    .rsvp-copy {
+      margin: 0 0 13px;
+      color: #89918a;
+      font-size: .82rem;
+    }
+
+    .rsvp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .rsvp-button {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: #fff;
+      background: #74a69a;
+      box-shadow: 0 5px 13px #719f9629;
+      font-size: .87rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .rsvp-button:hover {
+      transform: translateY(-2px);
+      background: #628f84;
+      box-shadow: 0 8px 17px #719f9638;
+    }
+
+    .rsvp-button.no {
+      border-color: #ead9c8;
+      color: #9c7660;
+      background: #fffaf3;
+      box-shadow: none;
+    }
+
+    .rsvp-button.no:hover { background: #f8eee3; }
+
+    .closing {
+      margin: 22px 0 0;
+      color: #b7896e;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.16rem;
+      font-style: italic;
+      text-align: center;
+    }
+
+    .footer-note {
+      margin: 14px 0 0;
+      color: #98a098;
+      font-size: .75rem;
+      text-align: center;
+    }
+
+    @keyframes float-in {
+      from { opacity: 0; transform: translateY(18px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(28px, -20px) scale(1.08); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: .38; transform: scale(.8) rotate(0); }
+      50% { opacity: .9; transform: scale(1.12) rotate(18deg); }
+    }
+
+    @keyframes title-sway {
+      0%, 100% { transform: translateY(0) rotate(-.5deg); }
+      50% { transform: translateY(-4px) rotate(.5deg); }
+    }
+
+    @keyframes lettering-flow {
+      0%, 100% { background-position: 0% center; }
+      50% { background-position: 100% center; }
+    }
+
+    @keyframes button-twinkle {
+      0%, 100% { opacity: 0; transform: scale(.5) rotate(0); }
+      45%, 60% { opacity: .95; transform: scale(1.2) rotate(24deg); }
+    }
+
+    @keyframes cloud-drift {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(100vw + 300px)); }
+    }
+
+    @keyframes photo-float {
+      0%, 100% { transform: rotate(-1.5deg) translateY(0) scale(1); }
+      50% { transform: rotate(-.3deg) translateY(-7px) scale(1.012); }
+    }
+
+    @keyframes toy-float {
+      0%, 100% { transform: translateY(0) rotate(-8deg); }
+      50% { transform: translateY(-18px) rotate(9deg); }
+    }
+
+    @media (max-width: 700px) {
+      .scene { padding: 20px 14px; }
+      .invitation { border-radius: 26px; }
+      .card-inner { grid-template-columns: 1fr; gap: 27px; }
+      .photo-wrap {
+        width: min(100%, 390px);
+        min-height: 0;
+        height: min(62vh, 500px);
+        margin: 0 auto;
+      }
+      .photo-wrap img { min-height: 0; }
+      .details { padding: 0 5px 8px; }
+      .details h2 { font-size: clamp(2.2rem, 10vw, 3.2rem); }
+      .message { margin-bottom: 19px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .photo-wrap { will-change: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <div class="glow glow-one" aria-hidden="true"></div>
+    <div class="glow glow-two" aria-hidden="true"></div>
+    <div class="cloud cloud-one" aria-hidden="true"></div>
+    <div class="cloud cloud-two" aria-hidden="true"></div>
+    <span class="floating-toy toy-one" aria-hidden="true">🧸</span>
+    <span class="floating-toy toy-two" aria-hidden="true">🪁</span>
+    <span class="floating-toy toy-three" aria-hidden="true">🧩</span>
+    <span class="sparkle sparkle-one" aria-hidden="true">✦</span>
+    <span class="sparkle sparkle-two" aria-hidden="true">✧</span>
+    <span class="sparkle sparkle-three" aria-hidden="true">✦</span>
+
+    <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-badge" aria-hidden="true">🎈</div>
+      <p class="eyebrow">Una celebración muy especial</p>
+      <h1 id="welcome-title">¡Hola!</h1>
+      <p class="welcome-copy">Tengo una invitación llena de amor, sonrisas y un poquito de magia para ti.</p>
+      <button class="open-button twinkle-button" id="open-invitation" type="button">
+        Mi invitación <span aria-hidden="true">♡</span>
+      </button>
+    </section>
+
+    <section class="invitation" id="invitation" aria-labelledby="invitation-title" hidden>
+      <div class="card-inner">
+        <div class="photo-wrap">
+          <img src="assets/celeste.jpg" alt="Celeste, lista para celebrar su primer cumpleaños">
+          <div class="photo-caption">Un añito de amor y alegría ♡</div>
+        </div>
+
+        <div class="details">
+          <p class="eyebrow">¡Mi primer cumpleaños!</p>
+          <h2 id="invitation-title">Hola, soy Celeste</h2>
+          <p class="subtitle">¡Celebro mi primer añito!</p>
+          <p class="message">Y te invito a celebrar conmigo este día tan especial. ¡Me hará muy feliz compartirlo contigo!</p>
+
+          <div class="info-list" aria-label="Detalles de la celebración">
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true">📅</span>
+              <div>
+                <span class="info-label">Día y hora</span>
+                <span class="info-value">20 de diciembre de 2026 · 3:00 p. m.</span>
+              </div>
+            </div>
+            <div class="info-row location-row">
+              <span class="info-icon" aria-hidden="true">📍</span>
+              <div>
+                <span class="info-label">Ubicación</span>
+                <a class="info-value map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Cll%2073%20C%20%2314%20i%2015" target="_blank" rel="noopener noreferrer" aria-label="Ver Cll 73 C #14 i 15 en Google Maps">
+                  Cll 73 C #14 i 15
+                </a>
+              </div>
+            </div>
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true">🧸</span>
+              <div>
+                <span class="info-label">Tu detalle</span>
+                <span class="info-value">¡Juguetes para jugar y soñar!</span>
+              </div>
+            </div>
+          </div>
+
+          <section class="rsvp" aria-labelledby="rsvp-title">
+            <div class="rsvp-friends" aria-hidden="true"><span>🧸</span><span>🐰</span></div>
+            <h3 class="rsvp-title" id="rsvp-title">¿Me acompañas?</h3>
+            <div class="rsvp-actions">
+              <a class="rsvp-button" href="https://wa.me/573118101624?text=Hola%2C%20confirmo%20que%20s%C3%AD%20acompa%C3%B1ar%C3%A9%20a%20Celeste%20en%20su%20primer%20a%C3%B1ito.%20%F0%9F%8E%82" target="_blank" rel="noopener noreferrer">
+                <span aria-hidden="true">💌</span> Sí, asistiré
+              </a>
+              <a class="rsvp-button no" href="https://wa.me/573118101624?text=Hola%2C%20gracias%20por%20la%20invitaci%C3%B3n.%20Esta%20vez%20no%20podr%C3%A9%20acompa%C3%B1ar%20a%20Celeste.%20%F0%9F%92%9B" target="_blank" rel="noopener noreferrer">
+                <span aria-hidden="true">🌷</span> Esta vez no podré
+              </a>
+            </div>
+          </section>
+
+          <p class="closing">¡Te espero para celebrar juntos!</p>
+          <p class="footer-note">Con mucho cariño, Celeste y mi familia</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const welcome = document.querySelector("#welcome");
+    const invitation = document.querySelector("#invitation");
+    const openButton = document.querySelector("#open-invitation");
+    const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46, 523.25, 659.25, 783.99, 1046.5, 880, 783.99, 659.25, 523.25];
+    const harmony = [261.63, 349.23, 392, 329.63];
+    let audioContext;
+    let melodyTimer;
+
+    function playMelodyPhrase() {
+      if (!audioContext) return;
+
+      const start = audioContext.currentTime + 0.05;
+      melody.forEach((frequency, index) => {
+        const noteStart = start + index * 0.24;
+        const oscillator = audioContext.createOscillator();
+        const volume = audioContext.createGain();
+        oscillator.type = "triangle";
+        oscillator.frequency.value = frequency;
+        volume.gain.setValueAtTime(0.0001, noteStart);
+        volume.gain.exponentialRampToValueAtTime(0.075, noteStart + 0.035);
+        volume.gain.exponentialRampToValueAtTime(0.0001, noteStart + 0.21);
+        oscillator.connect(volume);
+        volume.connect(audioContext.destination);
+        oscillator.start(noteStart);
+        oscillator.stop(noteStart + 0.22);
+      });
+
+      harmony.forEach((frequency, index) => {
+        const noteStart = start + index * 0.96;
+        const oscillator = audioContext.createOscillator();
+        const volume = audioContext.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.value = frequency;
+        volume.gain.setValueAtTime(0.0001, noteStart);
+        volume.gain.exponentialRampToValueAtTime(0.025, noteStart + 0.08);
+        volume.gain.exponentialRampToValueAtTime(0.0001, noteStart + 0.88);
+        oscillator.connect(volume);
+        volume.connect(audioContext.destination);
+        oscillator.start(noteStart);
+        oscillator.stop(noteStart + 0.9);
+      });
+    }
+
+    async function startBirthdayMusic() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass || melodyTimer) return;
+
+      audioContext = new AudioContextClass();
+      await audioContext.resume();
+      playMelodyPhrase();
+      melodyTimer = setInterval(playMelodyPhrase, 4_400);
+    }
+
+    openButton.addEventListener("click", async () => {
+      welcome.hidden = true;
+      invitation.hidden = false;
+      invitation.querySelector("h2").focus({ preventScroll: true });
+      invitation.scrollIntoView({ behavior: "smooth", block: "center" });
+      await startBirthdayMusic();
+    });
+
+    invitation.querySelector("h2").setAttribute("tabindex", "-1");
+  </script>
+</body>
+</html>
