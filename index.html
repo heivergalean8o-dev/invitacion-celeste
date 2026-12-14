@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#dff3f3">
+  <meta name="theme-color" content="#dcefff">
   <meta name="description" content="Una invitación muy especial al primer cumpleaños de Celeste.">
   <title>El primer cumpleaños de Celeste</title>
   <link rel="icon" type="image/svg+xml" href="assets/conejito-cumple.svg">
   <style>
     :root {
       color-scheme: light;
-      --sky: #dff3f3;
-      --sky-deep: #a9d8db;
-      --cream: #fffaf0;
-      --sand: #ead9bd;
-      --ink: #4b514c;
-      --muted: #78817b;
-      --coral: #e89b83;
-      --white: #fffefa;
+      --sky: #dcefff;
+      --sky-deep: #9bcfee;
+      --cream: #f3f9ff;
+      --sand: #d1e5f3;
+      --ink: #40586c;
+      --muted: #71869a;
+      --coral: #78b5dd;
+      --white: #ffffff;
     }
 
     * { box-sizing: border-box; }
@@ -29,9 +29,9 @@
       overflow-x: hidden;
       color: var(--ink);
       background:
-        radial-gradient(ellipse at 12% 15%, #fff8e9 0, transparent 28%),
-        radial-gradient(ellipse at 86% 82%, #f8e6d3 0, transparent 24%),
-        linear-gradient(145deg, var(--sky), #edf7f3 55%, #f8eddd);
+        radial-gradient(ellipse at 12% 15%, #f6fbff 0, transparent 28%),
+        radial-gradient(ellipse at 86% 82%, #e5f3ff 0, transparent 24%),
+        linear-gradient(145deg, var(--sky), #edf7ff 55%, #f6faff);
       font-family: "Trebuchet MS", "Segoe UI", sans-serif;
     }
 
@@ -52,7 +52,7 @@
       width: 240px;
       aspect-ratio: 1;
       border-radius: 50%;
-      background: #fff9e8;
+      background: #f2f9ff;
       filter: blur(2px);
       opacity: .43;
       animation: drift 9s ease-in-out infinite alternate;
@@ -63,7 +63,7 @@
       right: -100px;
       bottom: 4%;
       width: 300px;
-      background: #c7e9e7;
+      background: #c7e5f8;
       animation-delay: -4s;
     }
 
@@ -86,7 +86,7 @@
       height: 34px;
       border-radius: 999px;
       background: #ffffffa6;
-      filter: drop-shadow(0 5px 8px #8daea51a);
+      filter: drop-shadow(0 5px 8px #7298b31a);
       animation: cloud-drift 23s linear infinite;
       pointer-events: none;
     }
@@ -113,7 +113,7 @@
     .floating-toy {
       position: fixed;
       z-index: -1;
-      color: #b89a79;
+      color: #789db9;
       font-size: clamp(22px, 4vw, 35px);
       opacity: .48;
       pointer-events: none;
@@ -131,7 +131,7 @@
 
     .twinkle-button::before, .twinkle-button::after {
       position: absolute;
-      color: #fff8d9;
+      color: #edf8ff;
       content: "✦";
       opacity: 0;
       pointer-events: none;
@@ -144,10 +144,10 @@
     .welcome {
       width: min(100%, 520px);
       padding: clamp(34px, 7vw, 62px) 28px;
-      border: 1px solid #ffffffb8;
+      border: 1px solid #ffffffd9;
       border-radius: 34px;
-      background: #fffaf0d9;
-      box-shadow: 0 24px 70px #647a7020, inset 0 1px 0 #fff;
+      background: #f5faffdf;
+      box-shadow: 0 24px 70px #527b9a20, inset 0 1px 0 #fff;
       text-align: center;
       animation: float-in .8s cubic-bezier(.2,.8,.2,1) both;
       backdrop-filter: blur(9px);
@@ -159,17 +159,17 @@
       height: 84px;
       margin: 0 auto 22px;
       place-items: center;
-      border: 1px solid #d5eae5;
+      border: 1px solid #d1e7f5;
       border-radius: 50%;
-      background: #e6f4f0;
+      background: #e6f4fd;
       font-size: 39px;
-      box-shadow: 0 8px 20px #78988b18;
+      box-shadow: 0 8px 20px #719bb51a;
       animation: bob 3.5s ease-in-out infinite;
     }
 
     .eyebrow {
       margin: 0 0 9px;
-      color: #80988c;
+      color: #7894aa;
       font-size: .75rem;
       font-weight: 700;
       letter-spacing: .2em;
@@ -180,12 +180,12 @@
 
     .welcome h1 {
       margin-bottom: 12px;
-      color: #52685f;
+      color: #496d88;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(2.4rem, 9vw, 4rem);
       font-weight: 500;
       line-height: 1;
-      background: linear-gradient(100deg, #61796e 15%, #bd9271 45%, #688e83 75%);
+      background: linear-gradient(100deg, #4e7898 15%, #86bde0 45%, #527c9c 75%);
       background-clip: text;
       -webkit-text-fill-color: transparent;
       animation: title-sway 4.5s ease-in-out infinite;
@@ -207,9 +207,9 @@
       padding: 0 27px;
       border: 0;
       border-radius: 999px;
-      color: #fffefa;
-      background: #7daea6;
-      box-shadow: 0 9px 22px #719f9638;
+      color: #fff;
+      background: #39799d;
+      box-shadow: 0 9px 22px #39799d38;
       cursor: pointer;
       font-weight: 700;
       transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
@@ -217,25 +217,25 @@
 
     .open-button:hover {
       transform: translateY(-3px);
-      background: #6f9f97;
-      box-shadow: 0 13px 26px #719f9647;
+      background: #2f6688;
+      box-shadow: 0 13px 26px #39799d47;
     }
 
     .open-button:active { transform: scale(.97); }
     .open-button:hover::before, .open-button:hover::after { opacity: 1; }
 
     .open-button:focus-visible, .map-link:focus-visible, .rsvp-button:focus-visible {
-      outline: 3px solid #e89b83;
+      outline: 3px solid #69a9d5;
       outline-offset: 4px;
     }
 
     .invitation {
       width: min(100%, 920px);
       padding: clamp(14px, 3vw, 28px);
-      border: 1px solid #ffffffc7;
+      border: 1px solid #ffffffdb;
       border-radius: 34px;
-      background: #fffaf0e8;
-      box-shadow: 0 28px 80px #647a7024, inset 0 1px 0 #fff;
+      background: #f4f9ffed;
+      box-shadow: 0 28px 80px #527b9a24, inset 0 1px 0 #fff;
       animation: float-in .75s cubic-bezier(.2,.8,.2,1) both;
       backdrop-filter: blur(10px);
     }
@@ -261,7 +261,7 @@
       border: 8px solid var(--white);
       border-radius: 25px;
       background: var(--sky);
-      box-shadow: 0 12px 30px #776a5421;
+      box-shadow: 0 12px 30px #7195b21f;
     }
 
     .photo-wrap::after {
@@ -285,10 +285,10 @@
     .photo-caption {
       margin-top: 14px;
       padding: 11px 15px;
-      border: 1px solid #ffffff91;
+      border: 1px solid #ffffffc7;
       border-radius: 15px;
-      color: #52645d;
-      background: #fffaf0;
+      color: #4c6578;
+      background: #f4faff;
       font-family: Georgia, "Times New Roman", serif;
       font-size: 1rem;
       text-align: center;
@@ -296,16 +296,16 @@
 
     .details { padding: 12px 8px 12px 0; }
 
-    .details .eyebrow { color: #bd8f66; }
+    .details .eyebrow { color: #7298b8; }
 
     .details h2 {
       margin-bottom: 15px;
-      color: #536d64;
+      color: #486c87;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(2.2rem, 5vw, 3.65rem);
       font-weight: 500;
       line-height: 1.08;
-      background: linear-gradient(100deg, #536d64, #bd8f70, #688e83, #536d64);
+      background: linear-gradient(100deg, #476b85, #82bae0, #668eae, #476b85);
       background-size: 220% auto;
       background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -314,7 +314,7 @@
 
     .subtitle {
       margin: -5px 0 15px;
-      color: #bc9072;
+      color: #719fc4;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.3rem, 4vw, 1.7rem);
       font-style: italic;
@@ -323,12 +323,12 @@
 
     .message {
       margin-bottom: 24px;
-      color: #717a73;
+      color: #677c8e;
       font-size: 1.05rem;
       line-height: 1.7;
     }
 
-    .message strong { color: #687f74; }
+    .message strong { color: #547996; }
 
     .info-list {
       display: grid;
@@ -342,9 +342,9 @@
       align-items: center;
       gap: 12px;
       padding: 12px 14px;
-      border: 1px solid #eee5d7;
+      border: 1px solid #dceaf5;
       border-radius: 17px;
-      background: #fffdf8b8;
+      background: #ffffffc7;
     }
 
     .info-icon {
@@ -353,36 +353,36 @@
       height: 40px;
       place-items: center;
       border-radius: 13px;
-      background: #e7f2ef;
+      background: #e5f3fd;
       font-size: 19px;
     }
 
-    .info-row:nth-child(2) .info-icon { background: #fbebdf; }
-    .info-row:nth-child(3) .info-icon { background: #f3edda; }
+    .info-row:nth-child(2) .info-icon { background: #edf7fd; }
+    .info-row:nth-child(3) .info-icon { background: #e7f3fc; }
 
     .location-row {
       position: relative;
       overflow: hidden;
-      border-color: #e9d8c5;
-      background: linear-gradient(110deg, #fffdf8, #fff5eb);
+      border-color: #d3e6f4;
+      background: linear-gradient(110deg, #f9fcff, #eaf5ff);
       transition: transform .22s ease, box-shadow .22s ease;
     }
 
     .location-row:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 18px #a9846220;
+      box-shadow: 0 8px 18px #7298b320;
     }
 
     .location-row .info-icon {
-      color: #b97667;
-      background: #fbe8dd;
+      color: #688faf;
+      background: #e4f2ff;
       animation: bob 3.5s ease-in-out infinite;
     }
 
     .info-label {
       display: block;
       margin-bottom: 3px;
-      color: #98a098;
+      color: #8b9eae;
       font-size: .68rem;
       font-weight: 700;
       letter-spacing: .12em;
@@ -390,7 +390,7 @@
     }
 
     .info-value {
-      color: #59665f;
+      color: #52697a;
       font-size: .98rem;
       font-weight: 700;
       line-height: 1.4;
@@ -399,31 +399,31 @@
     .map-link {
       display: inline-block;
       border-radius: 4px;
-      color: #638f84;
+      color: #578ab0;
       font-size: 1.04rem;
       text-decoration: none;
-      text-decoration-color: #b4d2c9;
+      text-decoration-color: #a7cde7;
       text-underline-offset: 4px;
       transition: color .2s ease, text-decoration-color .2s ease;
     }
 
     .map-link:hover, .map-link:focus-visible {
-      color: #426d63;
+      color: #3d6c8c;
       text-decoration: underline;
     }
 
     .rsvp {
       margin-top: 16px;
       padding: 17px;
-      border: 1px solid #e5ddd0;
+      border: 1px solid #d8e8f5;
       border-radius: 20px;
-      background: linear-gradient(135deg, #eff7f3, #fff8ec);
+      background: linear-gradient(135deg, #e8f5ff, #f7fbff);
       text-align: center;
     }
 
     .rsvp-title {
       margin: 0 0 5px;
-      color: #637d71;
+      color: #567991;
       font-family: Georgia, "Times New Roman", serif;
       font-size: 1.3rem;
     }
@@ -446,33 +446,35 @@
 
     .rsvp-copy {
       margin: 0 0 13px;
-      color: #89918a;
+      color: #7a8ea0;
       font-size: .82rem;
     }
 
     .rsvp-label {
       display: block;
       margin-bottom: 6px;
-      color: #68776f;
+      color: #536f86;
       font-size: .88rem;
       font-weight: 700;
       text-align: left;
     }
+
+    .rsvp-form [hidden] { display: none; }
 
     .rsvp-input {
       width: 100%;
       min-height: 44px;
       margin-bottom: 12px;
       padding: 10px 13px;
-      border: 1px solid #e5ddd0;
+      border: 1px solid #d3e5f2;
       border-radius: 12px;
       color: var(--ink);
-      background: #fffdf8;
+      background: #fbfdff;
       font: inherit;
     }
 
     .rsvp-input:focus-visible {
-      outline: 3px solid #a9d8db;
+      outline: 3px solid #8dc8eb;
       outline-offset: 2px;
     }
 
@@ -492,9 +494,9 @@
       padding: 9px 15px;
       border: 1px solid transparent;
       border-radius: 999px;
-      color: #fff;
-      background: #74a69a;
-      box-shadow: 0 5px 13px #719f9629;
+      color: #294f68;
+      background: #a9d7f2;
+      box-shadow: 0 5px 13px #659ac129;
       font-size: .87rem;
       font-weight: 700;
       text-decoration: none;
@@ -504,8 +506,8 @@
 
     .rsvp-button:hover {
       transform: translateY(-2px);
-      background: #628f84;
-      box-shadow: 0 8px 17px #719f9638;
+      background: #8fc5e8;
+      box-shadow: 0 8px 17px #659ac138;
     }
 
     .rsvp-button:disabled {
@@ -515,18 +517,18 @@
     }
 
     .rsvp-button.no {
-      border-color: #ead9c8;
-      color: #9c7660;
-      background: #fffaf3;
+      border-color: #d3e5f2;
+      color: #587991;
+      background: #f4faff;
       box-shadow: none;
     }
 
-    .rsvp-button.no:hover { background: #f8eee3; }
+    .rsvp-button.no:hover { background: #e8f5ff; }
 
     .rsvp-status {
       min-height: 1.3em;
       margin: 11px 0 0;
-      color: #638f84;
+      color: #5689ae;
       font-size: .85rem;
       line-height: 1.4;
     }
@@ -543,7 +545,7 @@
 
     .closing {
       margin: 22px 0 0;
-      color: #b7896e;
+      color: #7199ba;
       font-family: Georgia, "Times New Roman", serif;
       font-size: 1.16rem;
       font-style: italic;
@@ -552,7 +554,7 @@
 
     .footer-note {
       margin: 14px 0 0;
-      color: #98a098;
+      color: #8a9eae;
       font-size: .75rem;
       text-align: center;
     }
@@ -654,7 +656,7 @@
       <div class="welcome-badge" aria-hidden="true">🎈</div>
       <p class="eyebrow">Una celebración muy especial</p>
       <h1 id="welcome-title">¡Hola!</h1>
-      <p class="welcome-copy">Tengo una invitación llena de amor, sonrisas y un poquito de magia para ti.</p>
+      <p class="welcome-copy">Tengo una invitación llena de amor y sonrisas para ti.</p>
       <button class="open-button twinkle-button" id="open-invitation" type="button">
         Mi invitación <span aria-hidden="true">♡</span>
       </button>
@@ -673,14 +675,14 @@
           <p class="eyebrow">¡Mi primer cumpleaños!</p>
           <h2 id="invitation-title">Hola, soy Celeste</h2>
           <p class="subtitle">¡Celebro mi primer añito!</p>
-          <p class="message">Y te invito a celebrar conmigo este día tan especial. ¡Me hará muy feliz compartirlo contigo!</p>
+          <p class="message">Te invito a celebrar conmigo este día tan especial. ¡Me hará muy feliz compartirlo contigo!</p>
 
           <div class="info-list" aria-label="Detalles de la celebración">
             <div class="info-row">
               <span class="info-icon" aria-hidden="true">📅</span>
               <div>
                 <span class="info-label">Día y hora</span>
-                <span class="info-value">20 de diciembre de 2026 · 2:00 p. m.</span>
+                <span class="info-value">20 de Diciembre de 2026 · 2:00 p. m.</span>
               </div>
             </div>
             <div class="info-row location-row">
@@ -704,7 +706,7 @@
           <section class="rsvp" aria-labelledby="rsvp-title">
             <div class="rsvp-friends" aria-hidden="true"><span>🧸</span><span>🐰</span></div>
             <h3 class="rsvp-title" id="rsvp-title">¿Me acompañas?</h3>
-            <p class="rsvp-copy">Escribe tu nombre y elige una opción:</p>
+            <p class="rsvp-copy" id="rsvp-copy">Selecciona una opción:</p>
             <form
               class="rsvp-form"
               id="rsvp-form"
@@ -712,24 +714,28 @@
               method="post"
               target="rsvp-response-frame"
             >
-              <label class="rsvp-label" for="guest-name">Tu nombre</label>
-              <input
-                class="rsvp-input"
-                id="guest-name"
-                name="name"
-                type="text"
-                maxlength="80"
-                autocomplete="name"
-                required
-              >
+              <div id="rsvp-name-field" hidden>
+                <label class="rsvp-label" for="guest-name">Tu nombre</label>
+                <input
+                  class="rsvp-input"
+                  id="guest-name"
+                  name="name"
+                  type="text"
+                  maxlength="80"
+                  autocomplete="name"
+                >
+              </div>
               <input id="rsvp-response" name="response" type="hidden">
               <div class="rsvp-actions">
-              <button class="rsvp-button" type="submit" data-response="yes">
-                <span aria-hidden="true">💌</span> Sí, asistiré
-              </button>
-              <button class="rsvp-button no" type="submit" data-response="no">
-                <span aria-hidden="true">🌷</span> Esta vez no podré
-              </button>
+                <button class="rsvp-button" id="rsvp-start-yes" type="button">
+                  <span aria-hidden="true">💌</span> Sí, asistiré
+                </button>
+                <button class="rsvp-button" id="rsvp-submit-yes" type="submit" data-response="yes" hidden>
+                  <span aria-hidden="true">💌</span> Confirmar asistencia
+                </button>
+                <button class="rsvp-button no" id="rsvp-no" type="submit" data-response="no" formnovalidate>
+                  <span aria-hidden="true">🌷</span> Esta vez no podré
+                </button>
               </div>
               <p class="rsvp-status" id="rsvp-status" role="status" aria-live="polite"></p>
             </form>
@@ -743,7 +749,7 @@
           </section>
 
           <p class="closing">¡Te espero para celebrar juntos!</p>
-          <p class="footer-note">Con mucho cariño, Celeste y mi familia</p>
+          <p class="footer-note">Con mucho cariño, Celeste y familia</p>
         </div>
       </div>
     </section>
@@ -757,6 +763,12 @@
     const rsvpForm = document.querySelector("#rsvp-form");
     const rsvpResponse = document.querySelector("#rsvp-response");
     const rsvpStatus = document.querySelector("#rsvp-status");
+    const rsvpCopy = document.querySelector("#rsvp-copy");
+    const rsvpNameField = document.querySelector("#rsvp-name-field");
+    const guestName = document.querySelector("#guest-name");
+    const rsvpStartYes = document.querySelector("#rsvp-start-yes");
+    const rsvpSubmitYes = document.querySelector("#rsvp-submit-yes");
+    const rsvpNo = document.querySelector("#rsvp-no");
     const rsvpFrame = document.querySelector('iframe[name="rsvp-response-frame"]');
     const rsvpButtons = [...rsvpForm.querySelectorAll(".rsvp-button")];
     const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46, 523.25, 659.25, 783.99, 1046.5, 880, 783.99, 659.25, 523.25];
@@ -764,6 +776,7 @@
     let audioContext;
     let melodyTimer;
     let rsvpTimeout;
+    let submittedResponse = "";
 
     function playMelodyPhrase() {
       if (!audioContext) return;
@@ -818,6 +831,24 @@
       await startBirthdayMusic();
     });
 
+    rsvpStartYes.addEventListener("click", () => {
+      rsvpNameField.hidden = false;
+      guestName.required = true;
+      rsvpStartYes.hidden = true;
+      rsvpSubmitYes.hidden = false;
+      rsvpCopy.textContent = "Escribe tu nombre para confirmar:";
+      guestName.focus();
+    });
+
+    rsvpNo.addEventListener("click", () => {
+      guestName.required = false;
+      guestName.value = "";
+      rsvpNameField.hidden = true;
+      rsvpStartYes.hidden = false;
+      rsvpSubmitYes.hidden = true;
+      rsvpCopy.textContent = "Selecciona una opción:";
+    });
+
     rsvpForm.addEventListener("submit", (event) => {
       const submitter = event.submitter;
       if (!(submitter instanceof HTMLButtonElement)) {
@@ -826,6 +857,7 @@
       }
 
       rsvpResponse.value = submitter.dataset.response;
+      submittedResponse = rsvpResponse.value;
       rsvpStatus.dataset.state = "pending";
       rsvpStatus.textContent = "Enviando tu respuesta...";
       rsvpButtons.forEach((button) => { button.disabled = true; });
@@ -845,7 +877,9 @@
 
       if (event.data.status === "saved") {
         rsvpStatus.dataset.state = "success";
-        rsvpStatus.textContent = "¡Gracias! Tu respuesta quedó registrada y Celeste recibió la notificación.";
+        rsvpStatus.textContent = submittedResponse === "yes"
+          ? "¡Gracias! Tu asistencia quedó confirmada y Celeste recibió la notificación."
+          : "¡Gracias por avisarnos! Agradecemos que nos hayas respondido.";
       } else if (event.data.status === "saved_email_failed") {
         rsvpStatus.dataset.state = "error";
         rsvpStatus.textContent = "Tu respuesta quedó registrada, pero no se pudo enviar el aviso por correo.";
