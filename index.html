@@ -450,6 +450,32 @@
       font-size: .82rem;
     }
 
+    .rsvp-label {
+      display: block;
+      margin-bottom: 6px;
+      color: #68776f;
+      font-size: .88rem;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .rsvp-input {
+      width: 100%;
+      min-height: 44px;
+      margin-bottom: 12px;
+      padding: 10px 13px;
+      border: 1px solid #e5ddd0;
+      border-radius: 12px;
+      color: var(--ink);
+      background: #fffdf8;
+      font: inherit;
+    }
+
+    .rsvp-input:focus-visible {
+      outline: 3px solid #a9d8db;
+      outline-offset: 2px;
+    }
+
     .rsvp-actions {
       display: flex;
       flex-wrap: wrap;
@@ -473,12 +499,19 @@
       font-weight: 700;
       text-decoration: none;
       transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      cursor: pointer;
     }
 
     .rsvp-button:hover {
       transform: translateY(-2px);
       background: #628f84;
       box-shadow: 0 8px 17px #719f9638;
+    }
+
+    .rsvp-button:disabled {
+      cursor: wait;
+      opacity: .65;
+      transform: none;
     }
 
     .rsvp-button.no {
@@ -489,6 +522,24 @@
     }
 
     .rsvp-button.no:hover { background: #f8eee3; }
+
+    .rsvp-status {
+      min-height: 1.3em;
+      margin: 11px 0 0;
+      color: #638f84;
+      font-size: .85rem;
+      line-height: 1.4;
+    }
+
+    .rsvp-status[data-state="error"] { color: #a44f45; }
+
+    .rsvp-response-frame {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      border: 0;
+      clip-path: inset(50%);
+    }
 
     .closing {
       margin: 22px 0 0;
@@ -645,7 +696,7 @@
               <span class="info-icon" aria-hidden="true">🧸</span>
               <div>
                 <span class="info-label">Tu detalle</span>
-                <span class="info-value">¡Juguetes para jugar y soñar!</span>
+                <span class="info-value">Juguetes</span>
               </div>
             </div>
           </div>
@@ -653,14 +704,42 @@
           <section class="rsvp" aria-labelledby="rsvp-title">
             <div class="rsvp-friends" aria-hidden="true"><span>🧸</span><span>🐰</span></div>
             <h3 class="rsvp-title" id="rsvp-title">¿Me acompañas?</h3>
-            <div class="rsvp-actions">
-              <a class="rsvp-button" href="https://wa.me/573118101624?text=Hola%2C%20confirmo%20que%20s%C3%AD%20acompa%C3%B1ar%C3%A9%20a%20Celeste%20en%20su%20primer%20a%C3%B1ito.%20%F0%9F%8E%82" target="_blank" rel="noopener noreferrer">
+            <p class="rsvp-copy">Escribe tu nombre y elige una opción:</p>
+            <form
+              class="rsvp-form"
+              id="rsvp-form"
+              action="https://script.google.com/macros/s/AKfycbwSCXViFhz1GiN23yPGw0N6dieNFAg4nfxY4Ap_XjXx9A6a4Qq1F2YrtNpKDRaKm6DEAA/exec"
+              method="post"
+              target="rsvp-response-frame"
+            >
+              <label class="rsvp-label" for="guest-name">Tu nombre</label>
+              <input
+                class="rsvp-input"
+                id="guest-name"
+                name="name"
+                type="text"
+                maxlength="80"
+                autocomplete="name"
+                required
+              >
+              <input id="rsvp-response" name="response" type="hidden">
+              <div class="rsvp-actions">
+              <button class="rsvp-button" type="submit" data-response="yes">
                 <span aria-hidden="true">💌</span> Sí, asistiré
-              </a>
-              <a class="rsvp-button no" href="https://wa.me/573118101624?text=Hola%2C%20gracias%20por%20la%20invitaci%C3%B3n.%20Esta%20vez%20no%20podr%C3%A9%20acompa%C3%B1ar%20a%20Celeste.%20%F0%9F%92%9B" target="_blank" rel="noopener noreferrer">
+              </button>
+              <button class="rsvp-button no" type="submit" data-response="no">
                 <span aria-hidden="true">🌷</span> Esta vez no podré
-              </a>
-            </div>
+              </button>
+              </div>
+              <p class="rsvp-status" id="rsvp-status" role="status" aria-live="polite"></p>
+            </form>
+            <iframe
+              class="rsvp-response-frame"
+              name="rsvp-response-frame"
+              title="Confirmación de respuesta"
+              aria-hidden="true"
+              tabindex="-1"
+            ></iframe>
           </section>
 
           <p class="closing">¡Te espero para celebrar juntos!</p>
@@ -675,10 +754,16 @@
     const welcome = document.querySelector("#welcome");
     const invitation = document.querySelector("#invitation");
     const openButton = document.querySelector("#open-invitation");
+    const rsvpForm = document.querySelector("#rsvp-form");
+    const rsvpResponse = document.querySelector("#rsvp-response");
+    const rsvpStatus = document.querySelector("#rsvp-status");
+    const rsvpFrame = document.querySelector('iframe[name="rsvp-response-frame"]');
+    const rsvpButtons = [...rsvpForm.querySelectorAll(".rsvp-button")];
     const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46, 523.25, 659.25, 783.99, 1046.5, 880, 783.99, 659.25, 523.25];
     const harmony = [261.63, 349.23, 392, 329.63];
     let audioContext;
     let melodyTimer;
+    let rsvpTimeout;
 
     function playMelodyPhrase() {
       if (!audioContext) return;
@@ -731,6 +816,46 @@
       invitation.querySelector("h2").focus({ preventScroll: true });
       invitation.scrollIntoView({ behavior: "smooth", block: "center" });
       await startBirthdayMusic();
+    });
+
+    rsvpForm.addEventListener("submit", (event) => {
+      const submitter = event.submitter;
+      if (!(submitter instanceof HTMLButtonElement)) {
+        event.preventDefault();
+        return;
+      }
+
+      rsvpResponse.value = submitter.dataset.response;
+      rsvpStatus.dataset.state = "pending";
+      rsvpStatus.textContent = "Enviando tu respuesta...";
+      rsvpButtons.forEach((button) => { button.disabled = true; });
+      clearTimeout(rsvpTimeout);
+      rsvpTimeout = setTimeout(() => {
+        rsvpButtons.forEach((button) => { button.disabled = false; });
+        rsvpStatus.dataset.state = "error";
+        rsvpStatus.textContent = "No recibimos confirmación. Revisa tu conexión antes de intentarlo otra vez.";
+      }, 20000);
+    });
+
+    window.addEventListener("message", (event) => {
+      if (event.source !== rsvpFrame.contentWindow || event.data?.type !== "celeste-rsvp") return;
+
+      clearTimeout(rsvpTimeout);
+      rsvpButtons.forEach((button) => { button.disabled = false; });
+
+      if (event.data.status === "saved") {
+        rsvpStatus.dataset.state = "success";
+        rsvpStatus.textContent = "¡Gracias! Tu respuesta quedó registrada y Celeste recibió la notificación.";
+      } else if (event.data.status === "saved_email_failed") {
+        rsvpStatus.dataset.state = "error";
+        rsvpStatus.textContent = "Tu respuesta quedó registrada, pero no se pudo enviar el aviso por correo.";
+      } else if (event.data.status === "invalid") {
+        rsvpStatus.dataset.state = "error";
+        rsvpStatus.textContent = "Revisa tu nombre y selecciona una respuesta.";
+      } else {
+        rsvpStatus.dataset.state = "error";
+        rsvpStatus.textContent = "No se pudo guardar tu respuesta. Inténtalo nuevamente.";
+      }
     });
 
     invitation.querySelector("h2").setAttribute("tabindex", "-1");
